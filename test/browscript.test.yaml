@@ -1,0 +1,47 @@
+# browscript runs itself. Library mode: `baseUrl` (the fixture server) seeds the
+# initial origin, so every goto below is relative and resolves against page.url().
+
+home:
+  - goto: /
+    status: 200
+    has:
+      h1: Welcome
+      a: Login
+  - no: .dashboard-only
+
+navigation:
+  login flow:
+    - goto: /login.html
+      status: 200
+      has: form
+      fill:
+        "input[name=user]": alice
+        "input[name=password]": secret
+      click: "button[type=submit]"
+      url: /dashboard.html
+    - goto: /dashboard.html
+      has:
+        h1: Dashboard
+        .logout: Log out
+      no: .login-form
+
+select and wait:
+  - goto: /form.html
+    select:
+      "select[name=color]": red
+    has:
+      "#picked": red
+    wait: .late
+
+javascript:
+  - goto: /js.html
+    js: document.querySelectorAll("h1").length
+    has:
+      h1: JS Page
+  - js: |
+      const el = document.createElement("div");
+      el.className = "from-js";
+      el.textContent = "multi";
+      document.body.appendChild(el);
+      return el.textContent;
+    has: .from-js

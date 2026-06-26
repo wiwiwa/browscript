@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "skipLibCheck": true
+  },
+  "tasks": {
+    "build": "deno bundle src/index.ts --outdir dist --declaration --external playwright --external js-yaml --external fast-glob && deno bundle src/cli.ts --outdir dist --external playwright --external js-yaml --external fast-glob",
+    "test": "deno test --allow-all",
+    "check": "deno check src/index.ts src/cli.ts",
+    "serve": "deno run -A test/server.ts"
+  }
+}

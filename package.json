@@ -1,0 +1,36 @@
+{
+  "name": "browscript",
+  "version": "0.1.0",
+  "description": "Declarative YAML to Playwright browser automation and tests. Cross-runtime (Node + Deno).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "browscript": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "fast-glob": "^3.3.3",
+    "js-yaml": "^4.1.0",
+    "playwright": "^1.60.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0"
+  },
+  "engines": {
+    "node": ">=18.3"
+  }
+}

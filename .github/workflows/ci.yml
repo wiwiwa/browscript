@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: ">=2.9.0"
+      - run: deno install
+      - run: deno task check
+      - run: deno task build
+      - run: npx playwright install --with-deps chromium
+      - run: deno task test

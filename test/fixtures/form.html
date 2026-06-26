@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Form</title></head>
+<body>
+  <h1>Form</h1>
+  <select name="color">
+    <option value="">Choose</option>
+    <option value="red">Red</option>
+    <option value="blue">Blue</option>
+  </select>
+  <p id="picked"></p>
+  <script>
+    document.querySelector("select").addEventListener("change", function () {
+      document.getElementById("picked").textContent = this.value;
+    });
+    setTimeout(function () {
+      var el = document.createElement("div");
+      el.className = "late";
+      el.textContent = "I am late";
+      document.body.appendChild(el);
+    }, 300);
+  </script>
+</body>
+</html>
